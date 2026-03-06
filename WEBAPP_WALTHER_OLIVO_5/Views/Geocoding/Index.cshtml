@@ -1,0 +1,65 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div>
+
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Consultar ciudad
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Consultar</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-9">
+                            <input placeholder="Enter a city...." type="text" class="form-control" id="city">
+                        </div>
+                        <div class="col-3">
+                            <button id="btnBuscar" onclick="searchCities()" type="button" class="btn btn-info">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mt-3">
+                    <select id="select" class="d-none form-select" aria-label="Default select example">
+                        <option selected>Open this select menu</option>
+                    </select>
+                        </div>
+                    </div>
+                    <div id="containerClima" class="d-none container mt-3"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+                   <div>
+    <table class="table">
+        <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Ciudad</th>
+                    <th scope="col">Temperatura actual</th>
+                    <th scope="col">Vientos</th>
+                </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+                   </div>
+</div>
+
+<script src="~/js/geocoding/index.js"></script>
