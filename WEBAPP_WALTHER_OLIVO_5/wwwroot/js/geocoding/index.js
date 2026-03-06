@@ -1,18 +1,34 @@
 ﻿function getClimaTheSelect() {
     const selectElement = document.getElementById("select");
-
     selectElement.addEventListener("change", (event) => {
+        const valor = selectElement.value;
+        citySeleccionada = findElement(cities, valor);
         getClimaByAltAndLat(-2.25, -79.875)
     });
 
 }
+
+
+const findElement = (array, id) => {
+    for (let i = 0; i < array.length; i++) {
+        const element = array[i];
+        if (element.id === id) {
+            return element;
+        }
+    }
+    return -1;
+}
+
+
 document.addEventListener("DOMContentLoaded", function () {
     //getClimaByAltAndLat(-2.25, -79.875)
     getClimaTheSelect();
 });
 let city = '';
-let alt = 0;
+let lat = 0;
 let longi = 0;
+let cities = [];
+let citySeleccionada = {};
     
     function searchCities() {
         city = document.getElementById("city").value;
@@ -35,6 +51,8 @@ let longi = 0;
                     alert("No hay datos para esa ciudad!")
                     return;
                 }
+                cities.push(resp)
+                console.log("cities: ", cities)
                 renderCities(resp)
             },
             error: function (e) {
@@ -74,7 +92,7 @@ function getClimaByAltAndLat(lat, longi) {
             divClima.innerHTML = `<div class="card" style="width: 18rem;">
                 <div class="card-body">
                     <h5 class="card-title">Clima</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">*****</h6>
+                    <h6 class="card-subtitle mb-2 text-muted">********</h6>
                     <p class="card-text">El clima está de la siguiente manera: </p>
                     <p>Temperatura actual: ${data.current.temperature_2m} ${data.current_units.temperature_2m} </p><br>
                     <p>Velocidad del viento: ${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m} </p><br>
@@ -90,10 +108,6 @@ function getClimaByAltAndLat(lat, longi) {
             select.appendChild(option);
         }
 }
-    function validForm() {
-       let select = document.getElementById("select");
-    }
-
 
     function renderCities(data) {
         let select = document.getElementById("select");
