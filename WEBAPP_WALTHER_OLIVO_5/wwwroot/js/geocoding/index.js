@@ -2,8 +2,8 @@
     const selectElement = document.getElementById("select");
     selectElement.addEventListener("change", (event) => {
         const valor = selectElement.value;
-        citySeleccionada = findElement(cities, valor);
-        getClimaByAltAndLat(-2.25, -79.875)
+        citySeleccionada = findElement(cities[0], valor);
+        getClimaByAltAndLat(citySeleccionada.latitude, citySeleccionada.longitude)
     });
 
 }
@@ -12,7 +12,7 @@
 const findElement = (array, id) => {
     for (let i = 0; i < array.length; i++) {
         const element = array[i];
-        if (element.id === id) {
+        if (element.id == id) {
             return element;
         }
     }
@@ -97,7 +97,6 @@ function getClimaByAltAndLat(lat, longi) {
                     <p>Temperatura actual: ${data.current.temperature_2m} ${data.current_units.temperature_2m} </p><br>
                     <p>Velocidad del viento: ${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m} </p><br>
                     <a href="#" class="card-link">Card link</a>
-                    <a href="#" class="card-link">Another link</a>
                 </div>
             </div>`;
              
